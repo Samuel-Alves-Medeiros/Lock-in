@@ -379,13 +379,13 @@ body {
     line-height: 15px
 }
 
-.task span {
+.task label {
     font-size: 13px;
     flex: 1;
     overflow-wrap: anywhere
 }
 
-.task.done span {
+.task.done label {
     text-decoration: line-through;
     color: #a7aaa2
 }

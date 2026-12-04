@@ -29,13 +29,13 @@ status: 🚧 Em construção 🚧 </br>
 
 ### Preview
 
-![página completa](<webapp/frontend/images/Lockin space photos/pagina-inteira.png>)
+![página completa](<frontend/images/Lockin space photos/pagina-inteira.png>)
 --
 **Logo e imagens de template provisórias geradas com IA.** ***(Posteriormente a logo e as imagens de template serão substituídas por um design feito por pessoas reais (eu) ***
-![página de cadastro](<webapp/frontend/images/Lockin space photos/Criação-de-conta.png>)
-![página de login](<webapp/frontend/images/Lockin space photos/Login.png>)
-![pomodoro](<webapp/frontend/images/Lockin space photos/pomodoro.png>)
-![quadro kanban](<webapp/frontend/images/Lockin space photos/kanban.png>)
+![página de cadastro](<frontend/images/Lockin space photos/Criação-de-conta.png>)
+![página de login](<frontend/images/Lockin space photos/Login.png>)
+![pomodoro](<frontend/images/Lockin space photos/pomodoro.png>)
+![quadro kanban](<frontend/images/Lockin space photos/kanban.png>)
 
 ### Como rodar localmente?
 
@@ -44,7 +44,7 @@ status: 🚧 Em construção 🚧 </br>
 - **segundo passo**: tenha certeza de ter a extensão live server instalada no seu vscode para conseguir executar o frontend. Para que a extensão funcione corretamente, crie uma pasta chamada ".vscode" com um arquivo "settings.json" dentro dela. Dentro do arquivo cole o seguinte comando: {
     "python.terminal.useEnvFile": true,
 
-    "liveServer.settings.root": "/webapp/frontend",
+    "liveServer.settings.root": "/frontend",
     "liveServer.settings.ignoreFiles": [
         ".vscode/**",
         "**/*.scss",
@@ -70,6 +70,6 @@ Digite o seguinte comandos no terminal:
 
 - python -m pip install -r requirements.txt
 
-- **quarto e ultimo passo**: execute o backend clicando no botão run pyhthon file no seu vscode (tenha certeza de ter o python intalado corretamente e suas extensões no vscode). Assim que o backend iniciar, abara o arquivo index.html (./webapp/frontend/pages/index.html) usando o live server. Crie sua conta e faça login. Pronto, se tudo der certo você conseguirar experimentar o aplicativo Lock in space :)
+- **quarto e ultimo passo**: execute o backend clicando no botão run pyhthon file no seu vscode (tenha certeza de ter o python intalado corretamente e suas extensões no vscode). Assim que o backend iniciar, abara o arquivo index.html (.frontend/pages/index.html) usando o live server. Crie sua conta e faça login. Pronto, se tudo der certo você conseguirar experimentar o aplicativo Lock in space :)
 
 ### Atenção! A instalação e execução do aplicativo por enquanto é bastante complicada e exige muito esforço, isso se deve ao fato de ele ainda estar em desenvolvimento, futuramente eu planejo transformar ele em uma aplicação executada nativamente no pc com apenas um clique, e em um site disponível no meu github pages onde você só precisara executar o backend de forma manual. 

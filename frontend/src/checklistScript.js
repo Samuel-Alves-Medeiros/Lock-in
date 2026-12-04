@@ -51,7 +51,7 @@ const API_URL = "http://127.0.0.1:5000";
 const taskList = document.getElementById("taskList");
 
 function showEmptyState() {
-    if (taskList.querySelector(".task-item")) {
+    if (taskList.querySelector(".task")) {
         return;
     }
 
@@ -64,7 +64,7 @@ function showEmptyState() {
 
 function renderTask(taskData) {
     const task = document.createElement("div");
-    task.classList.add("task-item");
+    task.classList.add("task");
 
     const checkBox = document.createElement("input");
     checkBox.type = "checkbox";

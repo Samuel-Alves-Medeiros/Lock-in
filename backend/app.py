@@ -273,6 +273,9 @@ def update_task(task_id):
 
     checked = dados.get("checked")
 
+    if not isinstance(checked, bool):
+        return jsonify({"erro" : "Tipo inválido"}), 400
+
     conn = connect_database()
 
     try:
@@ -295,7 +298,7 @@ def update_task(task_id):
         conn.commit()
 
         if cursor.rowcount == 0:
-            return jsonify({"erro": "Task não encontrada"})
+            return jsonify({"erro": "Task não encontrada"}), 404
 
         return jsonify({
             "message": "Task atualizada com sucesso!",
