@@ -13,7 +13,8 @@ form.addEventListener("submit", async (event) => {
 
     let checked = false
 
-    if (placeholder){onst deleteResult = await deleteResponse.json()
+    if (placeholder){
+        const deleteResult = await deleteResponse.json()
         placeholder.remove();
     }
 
