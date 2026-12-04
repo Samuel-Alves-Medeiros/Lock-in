@@ -136,3 +136,28 @@ function startPomo() {
         resetPomo();
     }
 }
+
+async function loadSessions() {
+    try {
+        const response = await fetch(`${API_URL}/sessions`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.erro || "Erro ao carregar sessões");
+        }
+
+        const sessionCounter = document.getElementById("sessions");
+
+        if (sessionCounter) {
+            sessionCounter.innerText = result.completed_sessions;
+
+        }
+
+    } catch (error) {
+        console.error(error)
+    }
+}

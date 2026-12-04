@@ -35,7 +35,7 @@ function readData () {
         if (data.erro){
             alert('Error',data.erro)
         } else{
-            alert(`Welcome ${data.name}`)
+            alert(`Bem vindo ${data.name}`)
             alert(data.message)
             window.location.href = './main.html'
         }

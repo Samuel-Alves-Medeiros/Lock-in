@@ -398,11 +398,14 @@ body {
 .delete-task {
     border: 0;
     background: none;
-    color: #b6b9b0;
+    color: #df4653;
     font-size: 17px;
     padding: 2px 5px;
-    opacity: 0
+    opacity: 100;
+    margin-left: 0.35rem
 }
+
+
 
 .task:hover .delete-task {
     opacity: 1

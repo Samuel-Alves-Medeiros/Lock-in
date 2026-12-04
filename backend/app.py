@@ -117,18 +117,18 @@ def check_user():
         ).fetchone()
 
         if user is None:
-            return jsonify({"erro": "Email or passwor are incorrects"}), 401
+            return jsonify({"erro": "Email ou senha estão errados"}), 401
             
         saved_hash = user["password"]
 
         if not check_password_hash(saved_hash, password):
-            return jsonify({"erro": "Email or password are incorrects"}), 401
+            return jsonify({"erro": "Email ou senha estão errados"}), 401
 
         session.clear()
         session["user_id"] = user["id"]
             
         return jsonify({
-            "message" : "Login aproved",
+            "message" : "Login aprovado",
             "id" : user['id'],
             "name" : user['name'],
             "email" : email
@@ -204,12 +204,19 @@ def get_sessions():
     conn = connect_database()
 
     try:
-        result = conn.execute("""
-            SELECT COUNT (*) AS total
-            FROM pomo WHERE user_id = ?
-        """, (user_id,)).fetchone()
+        sessions = conn.execute("""
+            SELECT id, duration, completed_at
+            FROM pomo 
+            WHERE user_id = ?
+            ORDER BY completed_at DESC
+        """, (user_id,)).fetchall()
 
-        return jsonify({"completed_sessions": result["total"]}), 200
+        session_data = [dict(s) for s in sessions]
+
+        return jsonify({
+            "completed_sessions": len(session_data),
+            "sessions": session_data            
+        }), 200
     finally:
         conn.close()
 
@@ -332,6 +339,34 @@ def delete_task(task_id):
         return jsonify({
             "erro": "Erro ao excluir tarefa"
         }), 500
+
+    finally:
+        conn.close()
+
+
+@app.route("/tasks", methods=["GET"])
+def get_tasks():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({
+            "erro": "Usuário não autenticado"
+        }), 401
+
+    conn = connect_database()
+
+    try:
+        tasks = conn.execute("""
+            SELECT id, task, checked, checked_at
+            FROM tasks
+            WHERE user_id = ?
+            ORDER BY id ASC
+        """, (user_id,)).fetchall()
+
+        return jsonify({
+            # -> Cria uma lista de dicionarios para cada task retornada pelo SQlite
+            "tasks": [dict(task) for task in tasks]
+        }), 200
 
     finally:
         conn.close()
