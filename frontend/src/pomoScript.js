@@ -8,8 +8,8 @@ const progressBar = document.getElementById("progress");
 let currentMode = "focus";
 let focusSession = 0;
 
-let timeLeft = 5;
-let totalTime = 5;
+let timeLeft = 1500;
+let totalTime = 1500;
 let interval = null;
 
 
@@ -42,6 +42,8 @@ function setMode(mode, duration){
 
     updateProgress();
     updatePomo();
+    const sound = new Audio("../sounds/pomo-bell.mp3")
+    sound.play()
 }
 
 

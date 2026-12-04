@@ -39,7 +39,10 @@ body {
 }
 
 
-
+.completed{
+      text-decoration: line-through;
+      color: gray;
+}
 .brand {
     display: flex;
     align-items: center;

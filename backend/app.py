@@ -24,7 +24,7 @@ app.config["SECRET_KEY"] = secret_key
 
 # --> Permite acessar as colunas pelo nome. Ex.: user['pssword']
 def connect_database():
-    conn = sqlite3.connect('database.db')
+    conn = sqlite3.connect('./data/database.db')
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -43,6 +43,16 @@ def init_db():
             password TEXT NOT NULL
         )
     ''')
+
+    cursor.execute("""CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    task TEXT NOT NULL,
+    checked BOOLEAN NOT NULL DEFAULT 0,
+    checked_at TEXT DEFAULT NULL,
+    
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    )""")
 
     query = """CREATE TABLE IF NOT EXISTS pomo (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -204,6 +214,127 @@ def get_sessions():
         conn.close()
 
 
+
+@app.route("/tasks", methods=["POST"])
+def create_task():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"erro": "Usuário não autenticado"}), 401
+
+    dados = request.get_json()
+
+    if dados == None:
+        return jsonify({"erro": "Falha ao enviar dados"}), 401
+
+    task = dados.get("task")
+
+    if not task:
+        return jsonify({"erro": "A tarefa não pode estar vazia"}), 400
+
+    conn = connect_database()
+    
+    try:
+        cursor = conn.cursor()
+        query =  """INSERT INTO tasks (user_id, task, checked, checked_at)
+         VALUES (?, ?, 0, NULL)"""
+
+        cursor.execute(query, (user_id, task,))
+        conn.commit()
+
+        task_id = cursor.lastrowid
+
+        return jsonify({
+            "message": "Task cadastrada com sucesso",
+            "task_id": task_id
+            }), 201
+    finally:
+        conn.close()
+
+
+@app.route("/tasks/<int:task_id>", methods=["PATCH"])
+def update_task(task_id):
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"erro": "Usuário não autenticado"}), 401
+
+    dados = request.get_json(silent=True)
+
+    if dados is None:
+        return jsonify({"erro": "Falha ao enviar dados"})
+
+    checked = dados.get("checked")
+
+    conn = connect_database()
+
+    try:
+        query = """
+            UPDATE tasks
+            SET checked = ?,
+                checked_at = CASE
+                    WHEN ? = 1 THEN CURRENT_TIMESTAMP
+                    ELSE NULL
+                END
+            WHERE id = ? AND user_id = ?
+
+        """
+
+        cursor = conn.execute(
+            query,
+            (checked, checked, task_id, user_id)
+        )
+
+        conn.commit()
+
+        if cursor.rowcount == 0:
+            return jsonify({"erro": "Task não encontrada"})
+
+        return jsonify({
+            "message": "Task atualizada com sucesso!",
+            "checked": checked
+            }), 200
+    finally:
+        conn.close()
+    
+@app.route("/tasks/<int:task_id>", methods=["DELETE"])
+def delete_task(task_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"erro": "Usuário não autenticado"}),401
+
+    conn = connect_database()
+
+    try:
+        query = """
+            DELETE FROM tasks 
+            WHERE id = ? AND user_id = ?
+        """
+
+        cursor = conn.cursor()
+        cursor.execute(query, (task_id, user_id))
+
+        conn.commit()
+
+        if cursor.rowcount == 0:
+            return jsonify({"erro": "Task não encontrada"}), 404
+
+        return jsonify({
+            "message": "Task excluida com sucesso"
+        }), 200
+
+    except sqlite3.Error:
+        conn.rollback()
+        app.logger.exception("Erro ao excluir tarefa")
+
+        return jsonify({
+            "erro": "Erro ao excluir tarefa"
+        }), 500
+
+    finally:
+        conn.close()
 
 if __name__ == "__main__":
     init_db()
