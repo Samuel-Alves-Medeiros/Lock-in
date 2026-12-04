@@ -21,10 +21,10 @@ status: 🚧 Em construção 🚧 </br>
 
 - [x] Cadastro e autenticação de usuários.
 - [x] Temporizador Pomodoro.
-- [ ] Gerenciamento de tarefas.
+- [x] Gerenciamento de tarefas.
 - [ ] Quadro Kanban.
 - [ ] Anotações pessoais.
-- [ ] Checklists.
+- [x] Checklists.
 - [ ] Estatísticas de produtividade.
 
 ### Preview
