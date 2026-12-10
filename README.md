@@ -37,39 +37,98 @@ status: 🚧 Em construção 🚧 </br>
 ![pomodoro](<frontend/images/Lockin space photos/pomodoro.png>)
 ![quadro kanban](<frontend/images/Lockin space photos/kanban.png>)
 
-### Como rodar localmente?
+### Como executar localmente?
 
-- **primeiro passo**: Instale a pasta com todos os arquivos do projeto e abra ela no seu editor de código (VS code é a minha recomendação pessoal). Depois, crie um arquivo chamado .env na raiz do projeto e dentro dela escreva "FLASK_SECRET_KEY=chave_super_secreta" (troque o "chave_super_secreta" por uma chave forte que vai servir para assinar as sessões de usuário [Use o comando: python -c "import secrets; print(secrets.token_hex(32))" no terminal para gerar uma chave aleatória.])
+Siga os passos abaixo para configurar e executar o Lock-in Space em sua máquina.
 
-- **segundo passo**: tenha certeza de ter a extensão live server instalada no seu vscode para conseguir executar o frontend. Para que a extensão funcione corretamente, crie uma pasta chamada ".vscode" com um arquivo "settings.json" dentro dela. Dentro do arquivo cole o seguinte comando: {
+#### 1. Pré-requisitos
+
+Antes de começar, certifique-se de possuir:
+
+- [Python 3](https://www.python.org/downloads/) instalado.
+- [Visual Studio Code](https://code.visualstudio.com/) (recomendado).
+- Extensão [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) instalada no VS Code.
+
+#### 2. Obtenha o projeto
+
+Clone o repositório ou baixe os arquivos do projeto e abra a pasta raiz no VS Code.
+
+#### 3. Configure as variáveis de ambiente
+
+Na raiz do projeto, crie um arquivo chamado `.env`.
+
+Gere uma chave secreta aleatória utilizando o terminal:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copie a chave gerada e adicione ao arquivo `.env`:
+
+```env
+FLASK_SECRET_KEY=sua_chave_gerada_aqu
+```
+
+#### 4. Configure o ambiente virtual
+
+Crie um ambiente virtual Python na raiz do projeto para isolar as dependências da aplicação.
+
+**Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows (PowerShell):**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Após ativar o ambiente virtual, instale as dependências:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+#### 5. Configure o VS Code
+
+Para facilitar a execução do backend e configurar corretamente o Live Server, crie uma pasta `.vscode` na raiz do projeto.
+
+Dentro dela, crie o arquivo `settings.json` com as seguintes configurações:
+
+```json
+{
+    "python.envFile": "${workspaceFolder}/.env",
     "python.terminal.useEnvFile": true,
-
-    "liveServer.settings.root": "/frontend",
-    "liveServer.settings.ignoreFiles": [
-        ".vscode/**",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.ts",
-        "**/database.db",
-        "**/*.sqlite",
-        "**/*.sqlite3"
-    ]
+    "liveServer.settings.root": "/frontend"
 }
+```
 
-- **terceiro passo**: instale as bibliotecas necessárias para o funcionamento do backend. Para isso, primeiro crie um virtual environment "venv" dentro na raiz do projeto:
-#### Linux
-- execute o comando: python -m venv .venv -> Criar venv
-- source .venv/bin/activate -> Executar venv
+Essas configurações permitem que o VS Code carregue as variáveis de ambiente do arquivo `.env` e que o Live Server utilize a pasta `frontend` como raiz.
 
-#### Windows
-- execute o comando: python -m venv .venv -> Criar venv
-- .\.venv\Scripts\Activate.ps1 -> Executar venv
+#### 6. Execute a aplicação
 
-Após isso instale as bibliotecas e módulos necessários
-Digite o seguinte comandos no terminal: 
+**Backend:**
 
-- python -m pip install -r requirements.txt
+Com o ambiente virtual ativado e o interpretador `.venv` selecionado no VS Code, abra o arquivo Python responsável por iniciar a aplicação Flask e execute-o utilizando a opção **Run Python File**.
 
-- **quarto e ultimo passo**: execute o backend clicando no botão run pyhthon file no seu vscode (tenha certeza de ter o python intalado corretamente e suas extensões no vscode). Assim que o backend iniciar, abara o arquivo index.html (.frontend/pages/index.html) usando o live server. Crie sua conta e faça login. Pronto, se tudo der certo você conseguirar experimentar o aplicativo Lock in space :)
+Mantenha o terminal aberto enquanto estiver utilizando a aplicação.
 
-### Atenção! A instalação e execução do aplicativo por enquanto é bastante complicada e exige muito esforço, isso se deve ao fato de ele ainda estar em desenvolvimento, futuramente eu planejo transformar ele em uma aplicação executada nativamente no pc com apenas um clique, e em um site disponível no meu github pages onde você só precisara executar o backend de forma manual. 
+**Frontend:**
+
+Acesse `frontend/pages/index.html`, clique com o botão direito e selecione **Open with Live Server**.
+
+O navegador abrirá a interface do Lock-in Space.
+
+#### 7. Pronto!
+
+Agora você pode criar sua conta, fazer login e experimentar as funcionalidades disponíveis no Lock-in Space.
+
+---
+
+**Observação:** O projeto ainda está em desenvolvimento. Por isso, sua execução atualmente exige a inicialização manual do backend e do frontend. Futuramente, pretendo simplificar esse processo e disponibilizar uma versão mais acessível da aplicação.
+
