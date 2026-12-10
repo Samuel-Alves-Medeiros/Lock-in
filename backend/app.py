@@ -269,7 +269,7 @@ def update_task(task_id):
     dados = request.get_json(silent=True)
 
     if dados is None:
-        return jsonify({"erro": "Falha ao enviar dados"})
+        return jsonify({"erro": "Falha ao enviar dados"}), 400 
 
     checked = dados.get("checked")
 
