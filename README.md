@@ -8,8 +8,9 @@ de tarefas e acompanhamento de estudos em um único ambiente.
 
 [![My Skills](https://skillicons.dev/icons?i=html,css,js,py,flask,sqlite&theme=dark)](https://skillicons.dev)
 
-status: 🚧 Em construção 🚧 </br>
-![](https://geps.dev/progress/55) 
+### Status
+
+🚧 Em desenvolvimento 🚧 
 
 ## Funcionalidades
 
@@ -25,7 +26,7 @@ status: 🚧 Em construção 🚧 </br>
 
 ![página completa](<frontend/images/Lockin space photos/pagina-inteira.png>)
 --
-**Logo e imagens de template provisórias geradas com IA.** ***(Posteriormente a logo e as imagens de template serão substituídas por um design feito por pessoas reais) ***
+**Identidade visual: o logotipo e os elementos gráficos utilizados atualmente são provisórios e serão substituídos por uma identidade visual própria. ***
 ![página de cadastro](<frontend/images/Lockin space photos/Criação-de-conta.png>)
 ![página de login](<frontend/images/Lockin space photos/Login.png>)
 ![pomodoro](<frontend/images/Lockin space photos/pomodoro.png>)
