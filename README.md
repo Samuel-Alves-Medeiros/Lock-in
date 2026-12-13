@@ -1,21 +1,15 @@
 # Lock in space
-## English
-Lock in space is a personal project designed for daily organization and task management. I combined the main productivity and study tools into a single simple, intuitive, and useful application.
 
-    🚧 ongoing.... 🛠️
+# Lock-in Space
 
-##
-
-## Technologies
+Aplicação web full stack de organização pessoal, desenvolvida
+para centralizar ferramentas de produtividade, gerenciamento
+de tarefas e acompanhamento de estudos em um único ambiente.
 
 [![My Skills](https://skillicons.dev/icons?i=html,css,js,py,flask,sqlite&theme=dark)](https://skillicons.dev)
 
-
-## Português
-Lock in space é um projeto pessoal feito para a organização do dia a dia e o gerenciamento de projetos pessoais. A ideia é combinar as principais ferramentas de estudos e organização pessoal em uma aplicação única, simples e intuitiva.
-
 status: 🚧 Em construção 🚧 </br>
-![](https://geps.dev/progress/45) 
+![](https://geps.dev/progress/55) 
 
 ## Funcionalidades
 
@@ -31,7 +25,7 @@ status: 🚧 Em construção 🚧 </br>
 
 ![página completa](<frontend/images/Lockin space photos/pagina-inteira.png>)
 --
-**Logo e imagens de template provisórias geradas com IA.** ***(Posteriormente a logo e as imagens de template serão substituídas por um design feito por pessoas reais (eu) ***
+**Logo e imagens de template provisórias geradas com IA.** ***(Posteriormente a logo e as imagens de template serão substituídas por um design feito por pessoas reais) ***
 ![página de cadastro](<frontend/images/Lockin space photos/Criação-de-conta.png>)
 ![página de login](<frontend/images/Lockin space photos/Login.png>)
 ![pomodoro](<frontend/images/Lockin space photos/pomodoro.png>)
