@@ -34,6 +34,8 @@ form.addEventListener("submit", async (event) => {
             checked: false
         })
 
+        updateTaskCountPost()
+
         input.value = ""
         input.focus();
 
@@ -120,8 +122,8 @@ function renderTask(taskData) {
             if (!response.ok) {
                 throw new Error(result.erro);
             }
-            task.remove()
-
+            task.remove();
+            updateTaskCountDelete();
             showEmptyState();
         } catch (error) {
             console.error(error);
@@ -137,6 +139,26 @@ function renderTask(taskData) {
     task.append(checkBox, label, deleteTask);
     taskList.appendChild(task)
 }
+
+function updateTaskCountGet(taskList) {
+    let taskCount = document.getElementById("taskCount")
+    
+    taskCount.textContent = taskList.length;
+
+}
+
+function updateTaskCountPost() {
+    let taskCount = document.getElementById("taskCount")
+
+    taskCount.textContent = parseInt(taskCount.textContent) + 1
+}
+
+function updateTaskCountDelete() {
+    let taskCount = document.getElementById("taskCount")
+
+    taskCount.textContent = parseInt(taskCount.textContent) - 1
+}
+
 
 async function loadTasks() {
     try {
@@ -156,6 +178,8 @@ async function loadTasks() {
             showEmptyState();
             return;
         }
+
+        updateTaskCountGet(result.tasks)
 
         result.tasks.forEach(task => {
             renderTask(task)

@@ -34,7 +34,8 @@ de tarefas e acompanhamento de estudos em um único ambiente.
 
 ### Como executar localmente?
 
-Siga os passos abaixo para configurar e executar o Lock-in Space em sua máquina.
+Siga os passos abaixo para configurar e executar o Lock-in Space em sua máquin
+a.
 
 #### 1. Pré-requisitos
 
